@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abang Kaban Photobooth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#2d1e16;
+  color:white;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  linear-gradient(rgba(35,22,16,.86),rgba(35,22,16,.86)),
+  url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1400&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+nav{
+  width:100%;
+  padding:24px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(54,35,25,.7);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.logo{
+  font-size:1.9rem;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#f4ddc3;
+}
+
+.nav-btn{
+  padding:12px 22px;
+  border:none;
+  border-radius:999px;
+  background:#8a5a3b;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-btn:hover{
+  transform:translateY(-2px);
+  background:#a56a44;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:60px;
+  padding:70px 7%;
+  flex-wrap:wrap;
+}
+
+.hero-text{
+  flex:1;
+  min-width:300px;
+}
+
+.hero-text h1{
+  font-size:4.5rem;
+  line-height:1;
+  margin-bottom:20px;
+  color:#f7e7d4;
+}
+
+.hero-text p{
+  max-width:600px;
+  line-height:1.8;
+  opacity:.85;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+  padding:16px 28px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.primary-btn{
+  background:#8b5e3c;
+  color:white;
+}
+
+.secondary-btn{
+  background:rgba(255,255,255,.08);
+  color:white;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+  transform:translateY(-3px);
+}
+
+.camera-box{
+  flex:1;
+  min-width:320px;
+  max-width:500px;
+  background:rgba(69,43,30,.8);
+  border-radius:30px;
+  padding:24px;
+  border:2px solid rgba(255,255,255,.06);
+  box-shadow:0 0 40px rgba(0,0,0,.3);
+}
+
+video{
+  width:100%;
+  border-radius:24px;
+  background:black;
+}
+
+.camera-actions{
+  display:flex;
+  gap:14px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.action-btn{
+  flex:1;
+  min-width:120px;
+  padding:14px;
+  border:none;
+  border-radius:16px;
+  background:#9c6743;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.section{
+  padding:100px 7%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:3rem;
+  margin-bottom:10px;
+  color:#f4ddc3;
+}
+
+.section-title p{
+  opacity:.75;
+}
+
+.style-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
+}
+
+.style-card{
+  background:rgba(70,45,30,.8);
+  padding:28px;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.08);
+  transition:.3s;
+}
+
+.style-card:hover{
+  transform:translateY(-5px);
+}
+
+.style-card h3{
+  margin:16px 0 10px;
+}
+
+.style-card p{
+  opacity:.75;
+  line-height:1.7;
+  font-size:.95rem;
+}
+
+.strip-section{
+  text-align:center;
+}
+
+.strip-preview{
+  margin:auto;
+  margin-top:40px;
+  width:260px;
+  background:#f4e8da;
+  padding:14px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(0,0,0,.35);
+}
+
+.strip-preview img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.strip-text{
+  color:#3b2417;
+  font-weight:700;
+  margin-top:8px;
+}
+
+footer{
+  padding:40px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.08);
+  opacity:.7;
+}
+
+@media(max-width:900px){
+  .hero-text h1{
+    font-size:3rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<nav>
+  <div class="logo">ABANG KABAN</div>
+  <button class="nav-btn" onclick="openBooth()">Mulai Foto</button>
+</nav>
+
+<!-- LANDING PAGE -->
+<section class="hero" id="landingPage">
+  <div class="hero-text" style="text-align:center; max-width:900px;">
+    <h1>Abang Kaban Photobooth</h1>
+
+    <p style="margin:auto; margin-bottom:30px;">
+        GRUPPP TERKECEEEE SOLIEDDDD
+    </p>
+
+    <button class="primary-btn" onclick="openBooth()">
+      Mulai Foto
+    </button>
+  </div>
+</section>
+
+<!-- PHOTOBOOTH PAGE -->
+<section class="section" id="boothPage" style="display:none; min-height:100vh;">
+
+  <div class="section-title">
+    <h2>Pilih Layout Pose</h2>
+    <p>Pilih jumlah foto yang ingin diambil.</p>
+  </div>
+
+  <div class="style-grid">
+    <div class="style-card" onclick="selectLayout(2)">
+      <h3>📸 2 Pose</h3>
+      <p>Mengambil 2 foto aesthetic.</p>
+    </div>
+
+    <div class="style-card" onclick="selectLayout(3)">
+      <h3>📸 3 Pose</h3>
+      <p>Mengambil 3 foto photostrip.</p>
+    </div>
+
+    <div class="style-card" onclick="selectLayout(4)">
+      <h3>📸 4 Pose</h3>
+      <p>Layout photobooth paling populer.</p>
+    </div>
+
+    <div class="style-card" onclick="selectLayout(6)">
+      <h3>📸 6 Pose</h3>
+      <p>Photo strip panjang aesthetic.</p>
+    </div>
+  </div>
+
+  <div class="camera-box" id="cameraSection" style="margin:auto; margin-top:50px; max-width:700px; display:none;">
+    <video id="video" autoplay playsinline></video>
+
+    <div class="camera-actions">
+      <button class="action-btn" id="cameraToggleBtn" onclick="toggleCamera()">Aktifkan Kamera</button>
+      <button class="action-btn" onclick="takePhoto()">Ambil Foto</button>
+      <button class="action-btn" onclick="resetPhotos()">Ulang Semua</button>
+    </div>
+
+    <div style="margin-top:20px; text-align:center; opacity:.8;">
+      <span id="counterText">Belum memilih layout</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO BANK -->
+<section class="section" id="bankSection" style="display:none;">
+  <div class="section-title">
+    <h2>Bank Foto</h2>
+    <p>Semua hasil foto tersimpan sebelum dijadikan strip.</p>
+  </div>
+
+  <div id="photoBank" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px;"></div>
+</section>
+
+<!-- STRIP RESULT -->
+<section class="section strip-section" id="stripSection" style="display:none;">
+  <div class="section-title">
+    <h2>Photo Strip Result</h2>
+    <p>Hasil akhir photostrip Abang Kaban.</p>
+  </div>
+
+  <div class="strip-preview" id="stripPreview"></div>
+</section>
+
+<footer>
+  © 2026 Abang Kaban Photobooth — Tema Kayu Aesthetic.
+</footer>
+
+<script>
+const video = document.getElementById('video');
+const counterText = document.getElementById('counterText');
+const photoBank = document.getElementById('photoBank');
+const stripPreview = document.getElementById('stripPreview');
+
+let selectedLayout = 0;
+let currentShot = 0;
+let photos = [];
+
+function openBooth(){
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('boothPage').style.display = 'block';
+}
+
+function selectLayout(total){
+  document.getElementById('cameraSection').style.display = 'block';
+  selectedLayout = total;
+  currentShot = 0;
+  photos = [];
+  photoBank.innerHTML = '';
+  stripPreview.innerHTML = '';
+
+  counterText.innerHTML = `Pose dipilih: ${total} foto`;
+}
+
+let cameraStream = null;
+let cameraActive = false;
+
+async function toggleCamera(){
+  if(!cameraActive){
+    try{
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video:true,
+        audio:false
+      });
+
+      video.srcObject = cameraStream;
+
+      cameraActive = true;
+      document.getElementById('cameraToggleBtn').innerHTML = 'Nonaktifkan Kamera';
+    }
+    catch(error){
+      alert('Kamera tidak bisa diakses.');
+    }
+  }
+  else{
+    cameraStream.getTracks().forEach(track => track.stop());
+    video.srcObject = null;
+
+    cameraActive = false;
+    document.getElementById('cameraToggleBtn').innerHTML = 'Aktifkan Kamera';
+  }
+}
+
+function takePhoto(){
+  if(!cameraActive){
+    alert('Aktifkan kamera terlebih dahulu.');
+    return;
+  }
+
+  if(selectedLayout === 0){
+    alert('Pilih layout pose terlebih dahulu.');
+    return;
+  }
+
+  if(currentShot >= selectedLayout){
+    alert('Semua foto sudah diambil.');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+  const imageData = canvas.toDataURL('image/png');
+  photos.push(imageData);
+
+  currentShot++;
+
+  counterText.innerHTML = `Foto ${currentShot} dari ${selectedLayout} berhasil diambil`;
+
+  displayBank();
+
+  if(currentShot === selectedLayout){
+    createStrip();
+  }
+}
+
+function displayBank(){
+  document.getElementById('bankSection').style.display = 'block';
+
+  photoBank.innerHTML = '';
+
+  photos.forEach((photo,index)=>{
+    const box = document.createElement('div');
+
+    box.innerHTML = `
+      <div style="background:rgba(255,255,255,.06); padding:12px; border-radius:18px;">
+        <img src="${photo}" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <button onclick="removePhoto(${index})" style="width:100%; padding:10px; border:none; border-radius:12px; background:#8b5e3c; color:white; cursor:pointer;">
+          Ulang Foto
+        </button>
+      </div>
+    `;
+
+    photoBank.appendChild(box);
+  });
+}
+
+function removePhoto(index){
+  photos.splice(index,1);
+  currentShot--;
+
+  counterText.innerHTML = `Silakan ambil ulang foto (${currentShot}/${selectedLayout})`;
+
+  displayBank();
+
+  document.getElementById('stripSection').style.display = 'none';
+}
+
+function createStrip(){
+  document.getElementById('stripSection').style.display = 'block';
+
+  stripPreview.innerHTML = '';
+
+  photos.forEach(photo=>{
+    const img = document.createElement('img');
+    img.src = photo;
+    stripPreview.appendChild(img);
+  });
+
+  const saveBtn = document.createElement('button');
+  saveBtn.innerHTML = 'Save Strip';
+  saveBtn.style.width = '100%';
+  saveBtn.style.padding = '14px';
+  saveBtn.style.marginTop = '12px';
+  saveBtn.style.border = 'none';
+  saveBtn.style.borderRadius = '14px';
+  saveBtn.style.background = '#8b5e3c';
+  saveBtn.style.color = 'white';
+  saveBtn.style.fontWeight = '600';
+  saveBtn.style.cursor = 'pointer';
+  saveBtn.onclick = saveStrip;
+
+  const text = document.createElement('div');
+  text.className = 'strip-text';
+  text.innerHTML = 'ABANG KABAN PHOTOBOOTH';
+
+  stripPreview.appendChild(text);
+  stripPreview.appendChild(saveBtn);
+}
+
+function saveStrip(){
+  html2canvas(stripPreview).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'abang-kaban-strip.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+}
+
+function resetPhotos(){
+  photos = [];
+  currentShot = 0;
+
+  photoBank.innerHTML = '';
+  stripPreview.innerHTML = '';
+
+  counterText.innerHTML = 'Semua foto direset';
+
+  document.getElementById('stripSection').style.display = 'none';
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
